@@ -1,0 +1,14 @@
+{
+  "name": "community-liff",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobile-first LINE LIFF community services MVP for condos and villages.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "line:rich-menu": "node scripts/setup-rich-menu.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

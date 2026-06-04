@@ -1,0 +1,35 @@
+{
+  "size": {
+    "width": 2500,
+    "height": 1686
+  },
+  "selected": true,
+  "name": "community-liff-main-menu",
+  "chatBarText": "เมนูชุมชน",
+  "areas": [
+    {
+      "bounds": { "x": 0, "y": 0, "width": 833, "height": 843 },
+      "action": { "type": "uri", "label": "หน้าหลัก", "uri": "https://YOUR_DOMAIN/liff" }
+    },
+    {
+      "bounds": { "x": 833, "y": 0, "width": 834, "height": 843 },
+      "action": { "type": "uri", "label": "แจ้งซ่อม", "uri": "https://YOUR_DOMAIN/liff#maintenance" }
+    },
+    {
+      "bounds": { "x": 1667, "y": 0, "width": 833, "height": 843 },
+      "action": { "type": "uri", "label": "ฝากซื้อ", "uri": "https://YOUR_DOMAIN/liff#delivery" }
+    },
+    {
+      "bounds": { "x": 0, "y": 843, "width": 833, "height": 843 },
+      "action": { "type": "uri", "label": "ยืมของ", "uri": "https://YOUR_DOMAIN/liff#lending" }
+    },
+    {
+      "bounds": { "x": 833, "y": 843, "width": 834, "height": 843 },
+      "action": { "type": "uri", "label": "ตลาดชุมชน", "uri": "https://YOUR_DOMAIN/liff#market" }
+    },
+    {
+      "bounds": { "x": 1667, "y": 843, "width": 833, "height": 843 },
+      "action": { "type": "uri", "label": "โปรไฟล์", "uri": "https://YOUR_DOMAIN/liff#profile" }
+    }
+  ]
+}
