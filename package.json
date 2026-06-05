@@ -1,14 +1,23 @@
 {
-  "name": "community-liff",
-  "version": "0.1.0",
+  "name": "baan-klai",
+  "version": "0.2.0",
   "private": true,
-  "description": "Mobile-first LINE LIFF community services MVP for condos and villages.",
+  "description": "LINE LIFF community platform using Next.js, NestJS, Prisma, and PostgreSQL.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
-    "line:rich-menu": "node scripts/setup-rich-menu.js"
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "npm run dev --workspace @baan-klai/web",
+    "dev:api": "npm run start:dev --workspace @baan-klai/api",
+    "build": "npm run build --workspace @baan-klai/web && npm run build --workspace @baan-klai/api",
+    "db:up": "docker compose up -d postgres",
+    "db:generate": "npm run db:generate --workspace @baan-klai/db",
+    "db:push": "npm run db:push --workspace @baan-klai/db",
+    "lint": "npm run lint --workspace @baan-klai/web && npm run lint --workspace @baan-klai/api"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   }
 }

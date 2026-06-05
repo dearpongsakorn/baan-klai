@@ -1,8 +1,8 @@
-# Community LIFF Architecture
+# บ้านใกล้ Architecture
 
 ## MVP scope
 
-This project is a closed-community LIFF sample for condos or villages.
+This project is a closed-community LIFF platform for condos or villages.
 
 - Seamless LINE profile login through LIFF SDK
 - Room or house-number verification
@@ -17,9 +17,9 @@ This project is a closed-community LIFF sample for condos or villages.
 
 ## Production database collections
 
-Use Firestore, MongoDB, or Postgres with equivalent tables.
+Use Postgres through Prisma for the live `users` table. Other modules can be added to the Prisma schema as the product grows.
 
-- `users`: `userId`, `displayName`, `pictureUrl`, `roomNo`, `role`, `status`, `rating`
+- `users`: `lineUserId`, `displayName`, `pictureUrl`, `roomNo`, `role`, `status`, `rating`
 - `maintenanceTickets`: `title`, `location`, `imageUrl`, `status`, `assignedTo`, `userId`
 - `deliveryRuns`: `runnerUserId`, `destination`, `fee`, `slots`, `closeAt`, `orders`
 - `lendingItems`: `name`, `ownerType`, `ownerUserId`, `condition`, `status`
@@ -37,14 +37,18 @@ Use Firestore, MongoDB, or Postgres with equivalent tables.
 
 ## LINE integration
 
-- Use `line/rich-menu.json` as the Rich Menu area template.
-- Create the actual rich-menu image at `2500x1686`.
 - Replace `https://YOUR_DOMAIN/liff` with the deployed HTTPS endpoint.
 - Replace `YOUR_LIFF_ID` in `public/app.js`.
 - Use Messaging API push messages with the templates in `line/flex-messages.js`.
 
-## LINE-ready routes
+## API modules
 
-- `GET /api/config`: returns public LIFF runtime config.
-- `POST /api/auth/line`: verifies `liff.getIDToken()` with LINE and upserts the user.
-- `POST /api/line/push-test`: sends a text message through LINE Messaging API, or returns a demo payload when `LINE_DEMO_MODE=true`.
+- `GET /health`: backend health check.
+- `POST /users/line`: upsert LINE profile user.
+- `PATCH /users/:lineUserId/room`: request room verification.
+
+## Local database
+
+- `docker-compose.yml` runs PostgreSQL 16 on port 5432.
+- `packages/db/prisma/schema.prisma` defines the database model.
+- `npm run db:push` applies the Prisma schema to local Postgres.

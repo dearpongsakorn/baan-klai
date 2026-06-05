@@ -1,0 +1,21 @@
+{
+  "name": "@baan-klai/db",
+  "version": "0.2.0",
+  "private": true,
+  "main": "index.js",
+  "types": "index.d.ts",
+  "prisma": {
+    "schema": "prisma/schema.prisma"
+  },
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.2.1"
+  },
+  "devDependencies": {
+    "prisma": "^6.2.1",
+    "typescript": "^5.7.3"
+  }
+}

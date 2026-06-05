@@ -1,4 +1,8 @@
-function maintenanceStatusFlex(ticket) {
+export function maintenanceStatusFlex(ticket: {
+  title: string;
+  location: string;
+  status: string;
+}) {
   return {
     type: "flex",
     altText: `อัปเดตแจ้งซ่อม: ${ticket.status}`,
@@ -22,28 +26,17 @@ function maintenanceStatusFlex(ticket) {
             ]
           }
         ]
-      },
-      footer: {
-        type: "box",
-        layout: "vertical",
-        contents: [
-          {
-            type: "button",
-            style: "primary",
-            color: "#1688ff",
-            action: {
-              type: "uri",
-              label: "เปิดดูใน LIFF",
-              uri: "https://YOUR_DOMAIN/liff#maintenance"
-            }
-          }
-        ]
       }
     }
   };
 }
 
-function deliveryOpenedFlex(run) {
+export function deliveryOpenedFlex(run: {
+  runnerName: string;
+  destination: string;
+  fee: number;
+  slots: number;
+}) {
   return {
     type: "flex",
     altText: `${run.runnerName} เปิดรับฝากซื้อ`,
@@ -58,28 +51,7 @@ function deliveryOpenedFlex(run) {
           { type: "text", text: `${run.runnerName} จะไป ${run.destination}`, wrap: true, color: "#102033" },
           { type: "text", text: `ค่าฝากหิ้ว ${run.fee} บาท · รับได้ ${run.slots} คิว`, size: "sm", color: "#6f7f91" }
         ]
-      },
-      footer: {
-        type: "box",
-        layout: "vertical",
-        contents: [
-          {
-            type: "button",
-            style: "primary",
-            color: "#1688ff",
-            action: {
-              type: "uri",
-              label: "ฝากซื้อรอบนี้",
-              uri: `https://YOUR_DOMAIN/liff#delivery`
-            }
-          }
-        ]
       }
     }
   };
 }
-
-module.exports = {
-  maintenanceStatusFlex,
-  deliveryOpenedFlex
-};
